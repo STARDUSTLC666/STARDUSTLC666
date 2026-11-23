@@ -89,7 +89,7 @@ function renderHero(mode) {
 
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.5" fill="${metaColor}">
       <text x="36" y="38">STARDUSTLC666</text>
-      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 18+ MODULES</text>
+      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 20+ PLUGINS · 510K+ DL</text>
     </g>
 
     <text x="420" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="10" fill="url(#wordmark)">STARDUST</text>
@@ -117,8 +117,8 @@ const CARDS = [
     accentLight: "#6366F1",
     accentDark: "#818CF8",
     title: "dsh-email",
-    meta: "★ 48  ↗",
-    desc: "多账号 OAuth 邮件工作台 · HTML 草稿与二次确认定时发送"
+    meta: "★ 51  ↗",
+    desc: "「信桌」航空信多账号工作台 · 拼音通讯录与定时发送"
   },
   {
     slug: "card-02-video",
@@ -126,8 +126,8 @@ const CARDS = [
     accentLight: "#6366F1",
     accentDark: "#818CF8",
     title: "dsh-remotion & hyperframes",
-    meta: "★ 74  ↗",
-    desc: "React 与 HTML/GSAP 代码驱动双视频工作台 · 预览与导出"
+    meta: "★ 79  ↗",
+    desc: "OP-DSH 硬件多轨导演台 · React / HTML 视频导出"
   },
   {
     slug: "card-03-ppt",
@@ -135,8 +135,8 @@ const CARDS = [
     accentLight: "#EC4899",
     accentDark: "#F472B6",
     title: "dsh-ppt",
-    meta: "★ 38  ↗",
-    desc: "交付级演示文稿工作台 · 输入原始材料直接生成可下载 PPTX"
+    meta: "★ 44  ↗",
+    desc: "胶片灯箱与 41 种原生图谱 · 离线 HTML 与可编辑 PPTX"
   },
   {
     slug: "card-04-dream",
@@ -145,7 +145,7 @@ const CARDS = [
     accentDark: "#38BDF8",
     title: "dsh-dream",
     meta: "★ 14  ↗",
-    desc: "原生任务记忆插件 · 自动整理候选经验并在工作台核对采纳"
+    desc: "「叠卡」任务记忆台 · 3D 翻面核证与 AGENTS.md 回用"
   }
 ];
 
@@ -183,9 +183,9 @@ function renderCard(card, mode) {
 
 // 3. Minimalist Pill Badges (Portfolio, dsh-suite, ai-daily-briefing, Email — 100% Original Projects Only)
 const PILLS = [
-  { slug: "pill-portfolio", dot: "#6366F1", label: "Homepage · stardustlc666.github.io/home ↗", w: 266 },
-  { slug: "pill-suite", dot: "#0EA5E9", label: "dsh-suite · 18+ Plugins ↗", w: 186 },
-  { slug: "pill-briefing", dot: "#EC4899", label: "ai-daily-briefing ↗", w: 158 },
+  { slug: "pill-portfolio", dot: "#6366F1", label: "Homepage · stardustlc666.github.io/home ↗", w: 318 },
+  { slug: "pill-suite", dot: "#0EA5E9", label: "dsh-suite · 18+ Plugins ↗", w: 212 },
+  { slug: "pill-briefing", dot: "#EC4899", label: "ai-daily-briefing ↗", w: 172 },
   { slug: "pill-email", dot: "#64748B", label: "liuzhousk@gmail.com", w: 174 }
 ];
 
