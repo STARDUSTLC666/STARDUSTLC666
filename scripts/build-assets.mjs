@@ -89,7 +89,7 @@ function renderHero(mode) {
 
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.5" fill="${metaColor}">
       <text x="36" y="38">STARDUSTLC666</text>
-      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 20+ PLUGINS · 510K+ DL</text>
+      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 20+ PLUGINS · 570K+ DL</text>
     </g>
 
     <text x="420" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="10" fill="url(#wordmark)">STARDUST</text>
@@ -117,7 +117,7 @@ const CARDS = [
     accentLight: "#6366F1",
     accentDark: "#818CF8",
     title: "dsh-email",
-    meta: "★ 51  ↗",
+    meta: "★ 52  ↗",
     desc: "「信桌」航空信多账号工作台 · 拼音通讯录与定时发送"
   },
   {
@@ -126,7 +126,7 @@ const CARDS = [
     accentLight: "#6366F1",
     accentDark: "#818CF8",
     title: "dsh-remotion & hyperframes",
-    meta: "★ 79  ↗",
+    meta: "★ 84  ↗",
     desc: "OP-DSH 硬件多轨导演台 · React / HTML 视频导出"
   },
   {
@@ -135,8 +135,8 @@ const CARDS = [
     accentLight: "#EC4899",
     accentDark: "#F472B6",
     title: "dsh-ppt",
-    meta: "★ 44  ↗",
-    desc: "胶片灯箱与 41 种原生图谱 · 离线 HTML 与可编辑 PPTX"
+    meta: "★ 51  ↗",
+    desc: "公司母版直出 · 胶片灯箱与 41 种图谱 · HTML / PPTX"
   },
   {
     slug: "card-04-dream",
@@ -184,9 +184,9 @@ function renderCard(card, mode) {
 // 3. Minimalist Pill Badges (Portfolio, dsh-suite, ai-daily-briefing, Email — 100% Original Projects Only)
 const PILLS = [
   { slug: "pill-portfolio", dot: "#6366F1", label: "Homepage · stardustlc666.github.io/home ↗", w: 318 },
-  { slug: "pill-suite", dot: "#0EA5E9", label: "dsh-suite · 18+ Plugins ↗", w: 212 },
+  { slug: "pill-suite", dot: "#0EA5E9", label: "dsh-suite · 18 Plugins ↗", w: 206 },
   { slug: "pill-briefing", dot: "#EC4899", label: "ai-daily-briefing ↗", w: 172 },
-  { slug: "pill-email", dot: "#64748B", label: "liuzhousk@gmail.com", w: 174 }
+  { slug: "pill-email", dot: "#64748B", label: "liuzhoucxk@gmail.com", w: 180 }
 ];
 
 function renderPill(pill, mode) {
