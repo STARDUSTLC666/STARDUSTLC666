@@ -89,7 +89,7 @@ function renderHero(mode) {
 
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.5" fill="${metaColor}">
       <text x="36" y="38">STARDUSTLC666</text>
-      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 20+ PLUGINS · 570K+ DL</text>
+      <text x="804" y="38" text-anchor="end">DEEPSEEK HARNESS · 20+ PLUGINS · 675K+ DL</text>
     </g>
 
     <text x="420" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="10" fill="url(#wordmark)">STARDUST</text>
@@ -109,38 +109,56 @@ function renderHero(mode) {
 `;
 }
 
-// 2. Flagship 2x2 Cards (01 dsh-email, 02 dsh-remotion & hyperframes, 03 dsh-ppt, 04 dsh-dream)
+// 2. Flagship 2x3 Cards — Top 6 Original Repositories by GitHub Stars
 const CARDS = [
   {
-    slug: "card-01-email",
+    slug: "card-01-ppt",
     num: "01",
-    accentLight: "#6366F1",
-    accentDark: "#818CF8",
-    title: "dsh-email",
-    meta: "★ 52  ↗",
-    desc: "「信桌」航空信多账号工作台 · 拼音通讯录与定时发送"
-  },
-  {
-    slug: "card-02-video",
-    num: "02",
-    accentLight: "#6366F1",
-    accentDark: "#818CF8",
-    title: "dsh-remotion & hyperframes",
-    meta: "★ 84  ↗",
-    desc: "OP-DSH 硬件多轨导演台 · React / HTML 视频导出"
-  },
-  {
-    slug: "card-03-ppt",
-    num: "03",
     accentLight: "#EC4899",
     accentDark: "#F472B6",
     title: "dsh-ppt",
-    meta: "★ 51  ↗",
-    desc: "公司母版直出 · 胶片灯箱与 41 种图谱 · HTML / PPTX"
+    meta: "★ 81  ↗",
+    desc: "公司母版直出 · 胶片灯箱与 41 种图谱 · LaTeX / PPTX"
   },
   {
-    slug: "card-04-dream",
+    slug: "card-02-email",
+    num: "02",
+    accentLight: "#6366F1",
+    accentDark: "#818CF8",
+    title: "dsh-email",
+    meta: "★ 59  ↗",
+    desc: "「信桌」航空信多账号工作台 · 自动识服与拼音通讯录"
+  },
+  {
+    slug: "card-03-remotion",
+    num: "03",
+    accentLight: "#0EA5E9",
+    accentDark: "#38BDF8",
+    title: "dsh-remotion",
+    meta: "★ 49  ↗",
+    desc: "OP-DSH 硬件多轨导演台 · React 视频创作与 MP4 导出"
+  },
+  {
+    slug: "card-04-hyperframes",
     num: "04",
+    accentLight: "#EC4899",
+    accentDark: "#F472B6",
+    title: "dsh-hyperframes",
+    meta: "★ 44  ↗",
+    desc: "OP-DSH 硬件多轨导演台 · HTML / GSAP 本地视频导出"
+  },
+  {
+    slug: "card-05-ffmpeg",
+    num: "05",
+    accentLight: "#6366F1",
+    accentDark: "#818CF8",
+    title: "dsh-ffmpeg",
+    meta: "★ 20  ↗",
+    desc: "本机 FFmpeg 音视频工具 · 剪辑转码、字幕与 GIF 导出"
+  },
+  {
+    slug: "card-06-dream",
+    num: "06",
     accentLight: "#0EA5E9",
     accentDark: "#38BDF8",
     title: "dsh-dream",
@@ -201,6 +219,11 @@ function renderPill(pill, mode) {
   <text x="27" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="${fg}">${esc(pill.label)}</text>
 </svg>
 `;
+}
+
+// Clean stale SVGs before regenerating
+for (const file of fs.readdirSync(assetsDir)) {
+  if (file.endsWith(".svg")) fs.unlinkSync(path.join(assetsDir, file));
 }
 
 for (const mode of ["light", "dark"]) {
