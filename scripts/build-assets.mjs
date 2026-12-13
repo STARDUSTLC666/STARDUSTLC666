@@ -36,7 +36,7 @@ function randomSource(initial) {
   }
 }
 
-function atmosphere(night) {
+function atmosphere(night, animate = false) {
   const sky = night
     ? [
         [0, '#040b26'],
@@ -152,15 +152,26 @@ function atmosphere(night) {
       [100, '#ffbd77'],
     ])}
     <path id="spark" d="M0-10Q.9-1.1 7 0Q.9 1.1 0 10Q-.9 1.1-7 0Q-.9-1.1 0-10" fill="#fffff4"/>
-    <style>
+    ${
+      animate
+        ? `<style>
       @keyframes blink{0%,100%{opacity:1}50%{opacity:.38}}
       @keyframes drift{0%,81%{opacity:0;transform:translate(70px,-32px)}84%{opacity:.9}94%,100%{opacity:0;transform:translate(-103px,47px)}}
+      @keyframes crossing{from{transform:translateX(627px)}to{transform:translateX(-1293px)}}
+      @keyframes tide{0%,100%{opacity:.65;transform:translateX(-5px)}50%{opacity:1;transform:translateX(5px)}}
+      @keyframes glide{0%,100%{transform:translate(18px,-7px)}50%{transform:translate(-16px,6px)}}
+      .drift{opacity:0}
       @media (prefers-reduced-motion:no-preference){
+        .train{animation:crossing 19.2s linear -6.27s infinite}
+        .ripple{animation:tide 3.8s ease-in-out infinite}
+        .comet{animation:glide 12s ease-in-out infinite}
         .glint{animation:blink 4s ease-in-out infinite}
         .late{animation:blink 5.6s ease-in-out -3s infinite}
         .drift{animation:drift 11s linear -5s infinite}
       }
-    </style>
+    </style>`
+        : ''
+    }
   </defs>`
 }
 
@@ -174,7 +185,7 @@ function flecks(count, colors, point) {
   return paths.map((d, i) => shape(d, ...colors[i])).join('\n')
 }
 
-function sky(rand, night) {
+function sky(rand, night, animate) {
   const field = flecks(
     night ? 530 : 390,
     [
@@ -194,8 +205,8 @@ function sky(rand, night) {
     [223, 34, 0.5],
     [325, 20, 0.47],
     [423, 43, 0.65],
-    [609, 93, 0.6],
-    [668, 153, 0.38],
+    [609, -23, 0.6],
+    [668, 173, 0.38],
     [740, 28, 0.6],
     [942, 64, 0.37],
     [1140, 30, 0.69],
@@ -212,7 +223,7 @@ function sky(rand, night) {
     ${rect(0, -420, 825, 728, 'url(#shade)')}
     ${field}
     ${sparkles.map(([x, y, s], i) => `<use href="#spark" transform="translate(${x} ${y}) scale(${s})" class="${i % 2 ? 'glint' : 'late'}"/>`).join('\n')}
-    <g class="drift">${shape('M532 80l135-63-119 59z', 'url(#trail)')}</g>`
+    ${animate ? '<g class="drift">' + shape('M532 80l135-63-119 59z', 'url(#trail)') + '</g>' : ''}`
 }
 
 // Irregular banks of cloud with a sunlit lower edge.
@@ -252,7 +263,7 @@ function clouds(night) {
   )
 }
 function comet() {
-  return `<g>
+  return `<g class="comet">
     ${shape('M736 143Q946 59 1134-36Q917 78 742 145Z', 'url(#trail)', 0.45)}
     ${shape('M736 143Q961 48 1121-29Q928 72 736 143Z', 'url(#trail)')}
     ${shape('M736 143Q887 95 1130-27Q909 91 736 143Z', 'url(#trailRose)')}
@@ -327,7 +338,7 @@ function coast(rand, night) {
       ],
       () => [rand(0, 1200), rand(301, 400), round(rand(3, 64)), rand() > 0.9 ? 2 : 1],
     )}
-    ${shape(water, '#fff3bb', 0.88)}
+    <g class="ripple">${shape(water, '#fff3bb', 0.88)}</g>
     ${shape('M0 228L140 248L188 262L269 265L298 277L416 298L443 300L482 304L396 308L339 309L310 318L195 331L0 352Z', ink)}
     ${shape('M1200 226L1131 235L1093 257L1042 267L964 272L932 287L886 289L852 298L773 303L821 305L868 309L944 309L954 314L1200 338Z', ink)}
     ${flecks(
@@ -380,13 +391,13 @@ function railway(rand) {
     cables += shape(`M${x} 367v-107h4l2 107Zm-5-98h42v3h-42Zm1 21h30v2h-30Zm0 24h43v3h-43Z`, ink)
     cables += line(`M${x + 1} 326l30-10m-29-30 25-15m5 0v5m-13 38v5`, ink, 2)
   }
-  return `
+  const rails = `
     ${bridge}
     ${rect(0, 370, 1200, 11, ink)}
     ${rect(0, 373, 1200, 1, '#b25868')}
     ${line('M0 364H1200', ink, 1.8)}
-    ${line('M0 319H1200', ink, 1)}
-    <g transform="translate(669 335)">
+    ${line('M0 319H1200', ink, 1)}`
+  const carriage = `<g transform="translate(669 335)">
       ${train}
       ${shape('M3 1H-6Q-10 1-11 6L-15 19V29L-9 32H3Z', '#e28361')}
       ${shape('M1 4h-9l-4 12h13Z', ink)}${rect(-15, 21, 17, 8, ink)}
@@ -394,8 +405,12 @@ function railway(rand) {
       ${line('M-68 23h54', 'url(#trail)', 0.8, 0.65)}
       ${rect(-16, 21, 7, 3, '#fffbd7', 1)}
       ${line('M75 -2L58 -10L80 -16h-8M367 -2l-17-8 22-6h-8', ink, 2)}
-    </g>
-    ${cables}`
+      ${shape('M576 1h5q5 0 7 5l6 13v10l-7 3h-11Z', '#bd5953')}
+      ${shape('M578 4h7l6 12h-13Z', ink)}
+      <ellipse cx="594" cy="23" rx="14" ry="8" fill="url(#warm)"/>
+      ${rect(588, 21, 6, 3, '#ff7a57', 1)}
+    </g>`
+  return { rails, carriage, cables }
 }
 function foreground(rand) {
   let trees = '',
@@ -452,26 +467,27 @@ function mark() {
     })
     .join('')
 }
-function scene(night) {
+// The profile is self-contained. Separate layers on the website allow a global pause.
+function scene(night, animate) {
   const rand = randomSource(64)
-  return [
-    atmosphere(night),
-    sky(rand, night),
-    clouds(night),
-    comet(),
-    hills(rand, night),
-    coast(rand, night),
-    railway(rand),
-    foreground(rand),
-  ].join('\n')
+  const back = [sky(rand, night, animate), clouds(night), hills(rand, night), coast(rand, night)]
+  const { rails, carriage, cables } = railway(rand)
+  return { back: back.join('\n') + rails, carriage, front: cables + foreground(rand) }
 }
 function banner(night, compact) {
   const [x, w] = compact ? [342, 810] : [0, 1200]
-  const title = compact ? 'translate(385 54) scale(.72)' : 'translate(87 94) scale(.95)'
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="420" viewBox="${x} 0 ${w} 420" role="img" aria-label="STARDUST">
-  <clipPath id="crop">${rect(x, 0, w, 420, 'white', 21)}</clipPath>
+  const title = compact ? 'translate(395 5) scale(.91)' : 'translate(83 44) scale(1.095)'
+  const { back, carriage, front } = scene(night, true)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="494" viewBox="${x} -74 ${w} 494" role="img" aria-label="STARDUST">
+  <clipPath id="crop">${rect(x, -74, w, 494, 'white', 23)}</clipPath>
+  ${atmosphere(night, true)}
   <g clip-path="url(#crop)">
-    ${scene(night)}
+    ${rect(0, -74, 1200, 78, night ? '#040b26' : '#0e1751')}
+    ${back}
+    ${upperStars()}
+    ${comet()}
+    <g class="train">${carriage}</g>
+    ${front}
     <g transform="${title}" fill="#fffcf2" fill-rule="evenodd">
       ${mark()}
       <text x="3" y="107" font-size="16" font-family="Arial,Helvetica,sans-serif" font-weight="600" letter-spacing="4.7">DEEPSEEK HARNESS</text>
@@ -483,9 +499,9 @@ function banner(night, compact) {
 }
 
 // The website uses the same horizon with extra sky for narrow and tall viewports.
-function panorama() {
+function upperStars() {
   const rand = randomSource(321)
-  const stars = flecks(
+  return flecks(
     430,
     [
       ['#bcdeff', 0.65],
@@ -497,18 +513,43 @@ function panorama() {
       return [rand(0, 1200), rand(-420, -2), s, s]
     },
   )
-  const art = scene(false)
-    .replace(/<style>[\s\S]*?<\/style>/, '')
-    .replace(/<g class="drift">.*?<\/g>/, '')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 -420 1200 840" preserveAspectRatio="none">
-    <defs>${gradient('space', [
-      [0, '#040b21'],
-      [100, '#0e1751'],
-    ])}</defs>
-    ${rect(0, -420, 1200, 421, 'url(#space)')}
-    ${stars}
-    ${art}
+}
+
+function website(target) {
+  const { back, carriage, front } = scene(false, false)
+  const layer = (name, view, content) => {
+    const [, , width, height] = view.split(' ')
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${view}" preserveAspectRatio="none">
+    ${content}
   </svg>\n`
+    fs.writeFileSync(target + '/' + name + '.svg', svg.replace(/ +$/gm, ''))
+  }
+  const space = gradient('space', [
+    [0, '#040b21'],
+    [100, '#0e1751'],
+  ])
+  const defs = atmosphere(false)
+  layer(
+    'shore',
+    '0 -420 1200 840',
+    defs + '<defs>' + space + '</defs>' + rect(0, -420, 1200, 421, 'url(#space)') + upperStars() + back,
+  )
+  layer('train', '570 315 720 60', defs + carriage)
+  layer('pines', '0 70 1200 350', front)
+  layer('comet', '648 -48 504 252', defs + comet())
+  const rand = randomSource(38)
+  const reflections = flecks(
+    84,
+    [
+      ['#fff6bd', 0.98],
+      ['#ffe7a3', 0.6],
+    ],
+    () => {
+      const y = rand(0, 55)
+      return [rand(618 - y, 642 + y), 302 + y, round(rand(3, 24)), rand() < 0.83 ? 1 : 2]
+    },
+  )
+  layer('tide', '510 300 240 60', reflections)
 }
 
 for (const dark of [false, true]) {
@@ -519,7 +560,7 @@ for (const dark of [false, true]) {
 // The website ships standalone copies of the artwork. Rebuild from the same source.
 if (process.argv[2] === '--website') {
   const target = process.argv[3]
-  fs.writeFileSync(target + '/shore.svg', panorama().replace(/ +$/gm, ''))
+  website(target)
   fs.writeFileSync(
     target + '/letters.svg',
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 71" fill="#fffdf5" fill-rule="evenodd">' +
