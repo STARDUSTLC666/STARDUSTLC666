@@ -13,8 +13,6 @@
   <a href="https://stardustlc666.github.io/home/"><strong>个人网站</strong></a> · <a href="https://github.com/STARDUSTLC666/dsh-suite">插件合集</a> · <a href="https://stardustlc666.github.io/home/#showcase">作品实例</a> · <a href="mailto:liuzhoucxk@gmail.com">邮箱</a>
 </p>
 
-## 高星项目
-
 <p align="center">
   <a href="https://github.com/STARDUSTLC666/dsh-ppt"><picture>
     <source media="(max-width: 820px)" srcset="https://raw.githubusercontent.com/STARDUSTLC666/STARDUSTLC666/main/assets/featured/ppt-small.png">
