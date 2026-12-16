@@ -52,6 +52,4 @@
 
 ## 作品实例
 
-[播放《星环》短片](https://stardustlc666.github.io/home/#film) · [翻阅分镜稿](https://stardustlc666.github.io/home/#slides) · [亲手调整星环](https://stardustlc666.github.io/home/#orbit)
-
 [日历](https://github.com/STARDUSTLC666/dsh-calendar) · [引文库](https://github.com/STARDUSTLC666/dsh-cite) · [RSS 订阅](https://github.com/STARDUSTLC666/dsh-rss) · [语音工作室](https://github.com/STARDUSTLC666/dsh-voice) · **[全部插件与安装方式 →](https://stardustlc666.github.io/home/#ecosystem)**
