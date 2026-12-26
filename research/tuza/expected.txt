@@ -1,0 +1,8 @@
+n 2 generated 2 mindeg4 0 local 0 cases 0 cuts 0 bad 0
+n 3 generated 4 mindeg4 0 local 0 cases 0 cuts 0 bad 0
+n 4 generated 11 mindeg4 0 local 0 cases 0 cuts 0 bad 0
+n 5 generated 34 mindeg4 1 local 1 cases 14 cuts 1 bad 0
+n 6 generated 122 mindeg4 4 local 4 cases 94 cuts 4 bad 0
+n 7 generated 510 mindeg4 29 local 17 cases 689 cuts 19 bad 0
+n 8 generated 2590 mindeg4 424 local 134 cases 9689 cuts 140 bad 0
+n 9 generated 15471 mindeg4 15471 local 2228 cases 285629 cuts 2238 bad 0
