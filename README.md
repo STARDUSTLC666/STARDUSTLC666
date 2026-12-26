@@ -1,64 +1,52 @@
-# ModularCubeCover
+# FiniteCertificates
 
-用 Lean 4 验证有限子集和避开若干模素数禁值的充分条件。只依赖 Mathlib，不要求用户安装其他研究项目。
+两个可直接在 Lean 中调用的整数引理，分别用于零一矩阵的行列式估计和一整族幂表达式的互素判定。项目使用 Lean 4.36.0，Mathlib 固定在 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。
 
-## 能解决什么问题
+## 用法
 
-给定 D 个任意自然数权重和一组大于 3 的素数，目标是选出非空下标集合 S，使权重和加一不被其中任何一个素数整除。零权重和重复权重都允许。
+```lean
+import FiniteCertificates
+open FiniteCertificates
 
-例如，对任意 13 个自然数，都存在一个非空子集，使其和加一与 43 × 47 × 53 × 59 互素。四个素数各需至多 3 个有理仿射超平面。12 个超平面无法在避开原点的同时覆盖十三维零一立方体的全部其他顶点。Examples.lean 的第一个例子给出对应的 Lean 证明。
+example (r : ℕ) (hr : 0 < r) (h6 : r % 6 = 0) :
+    Nat.Coprime (2^r+2) 1594325 :=
+  coprime_pow_add_two (m:=318860) (w:=79715) hr h6 (by decide +kernel)
 
-这是存在性判据。若总层数达到或超过维数，判据没有结论。库没有实现枚举或提取具体子集的算法。
+example (M : Matrix (Fin 12) (Fin 12) ℤ)
+    (entries : ∀ i j, M i j = 0 ∨ M i j = 1) :
+    M.det.natAbs ≤ 4050 :=
+  Nat.le_of_lt_succ (binary_det_lt M entries)
+```
 
-## 使用
+## 行列式界
 
-这是一个独立分支。克隆时请指定分支名，仓库默认分支是作者的个人主页。
+`binary_det_lt` 证明任意 12 阶零一矩阵的行列式绝对值小于 4051。这个界可用于排除大模数整除非零行列式，未声称最优。`det_nonzero_mod` 允许模数为任意大于等于 4051 的自然数，无须素性条件。
 
-环境为 Lean 4.36.0，Mathlib 固定在版本 fc4f59e577feb1a4956671bc04ac18aaaf8cd842。首次使用需要下载依赖。保留项目中的 lake-manifest.json 即可采用验证时的版本。
+对矩阵 M 加上一行一列得到 13 阶符号矩阵 A，使得 det A = (−2)¹² det M。若 A 的前两行内积绝对值至多为 3，将其余各行乘 16，再按内积符号加减前两行。每个新行的范数平方至多为 3296。若内积绝对值大于 3，只需把第二行乘 13 再加减第一行的四倍，范数平方至多为 1989。两种情况下分别对变换后的 Gram 矩阵估计行列式。全部估计和最终比较均使用整数。
+
+## 互素判据
+
+`checkPeriod k m w` 是布尔检查器。给定奇数 k，检查下列条件。
+
+- w 为奇数，m 整除 6⁶⁴w。
+- 2ᵐ 模 k 等于 1 模 k。
+- gcd(2ʷ + 1, k) = 1。
+
+可取 2 在模 k 下的一个正周期 m，再从 m 中除去所有 2 和 3 的因子得到 w。若上述条件通过，`coprime_pow_add_two` 同时保证对所有正六倍数 r 有 gcd(2ʳ + 2, k) = 1。失败只表示这组参数未能给出证书。无需向 Lean 提供 k 的素因数分解。快速幂会先展开 50 层二分递推，较小的周期可避免构造完整的幂。
+
+证明中若 p 是公素因子，则 −2 在模 p 下的阶整除 r−1。另一方面，(−2)ʷ 的阶整除 6⁶⁴。因 r−1 与 6 互素，(−2)ʷ 必等于 1 模 p，和最后一个条件矛盾。
+
+## 复编
 
 ```sh
-git clone --single-branch --branch lean-modular-cube-cover https://github.com/STARDUSTLC666/STARDUSTLC666.git ModularCubeCover
-cd ModularCubeCover
+git clone --single-branch --branch lean-finite-certificates https://github.com/STARDUSTLC666/STARDUSTLC666.git FiniteCertificates
+cd FiniteCertificates
 lake exe cache get
 lake build
 lake env lean Examples.lean
+sha256sum -c SHA256SUMS
 ```
 
-如已有相同版本的 Mathlib 项目，也可以把 ModularCubeCover.lean 和 Examples.lean 放在项目根目录中，先编译库文件再运行示例。
+[Examples.lean](Examples.lean) 包含正例、检查失败示例和三项公理依赖检查。核验输出保存在 [Verification.log](Verification.log)。本项目只依赖 Mathlib 及其上游库，未调用外部数值程序作为证明依据。
 
-```lean
-import ModularCubeCover
-open Finset ModularCubeCover
-
-example (w : Fin 6 → ℕ) :
-    ∃ S : Finset (Fin 6), S.Nonempty ∧ Nat.Coprime 175 (1 + ∑ i ∈ S, w i) := by
-  exact exists_coprime_subset (N:=175) (d:=5) w (by decide)
-    (by decide +kernel) (by decide +kernel)
-```
-
-## 主要接口
-
-| 名称 | 结论 |
-| --- | --- |
-| `exists_avoiding_subset` | 若素数集合 P 的总代价小于维数，存在一个非空子集同时避开全部禁值 |
-| `exists_coprime_subset` | 对正整数模数 N 使用同一判据，各素因子只计算一次 |
-| `layers_of_scaled_weights` | 提供一个缩放倍数和除一项外的有符号权重，可直接证明更小的层数上界 |
-| `three_layers` | 在十三维，任意素数 p ≥ 43 只需三层 |
-| `layer_count` | 允许为每个素数单独提供有理仿射超平面族 |
-| `affine_cover` | 避开空集并覆盖所有非空顶点所需的仿射超平面个数至少为维数 |
-
-在 `cost d p` 和 `layerCost d p` 中，实际维数 D 等于 d+1。一般估计先判断 (D+1)^(D+1) 是否严格小于 (2^D p)²。若成立，零一矩阵的行列式界保证一层足够。否则对模 p 的非零倍数取平均，得到 ⌊d(p+1)/(4p)⌋+1 层。十三维且 43 ≤ p < 12868 时，`cost` 把这项上界改进为 3。
-
-## 证明思路
-
-每个非空子集对应零一立方体上的一个非零顶点。若全部候选都被某个素数拦住，就可把各素数的覆盖合并。把所有仿射形式相乘并在立方体上取交错和，低于 D 次的项全部抵消。若只有原点未被覆盖，交错和却非零，故总代价至少为 D。
-
-十三维的改进来自两个居中代表的绝对值较大者。两项权重非零且不互为正负时，这个最大值在非零倍数上的平均值为 (p+1)/3。允许把这项作为一个自由坐标，另外十二项的绝对值之和可以严格小于 3p。把自由坐标两侧的等差层逐一对齐，得到三个不经过原点的有理超平面。
-
-## English
-
-A Lean 4 library for modular subset-sum avoidance. Given arbitrary natural weights and a finite set of primes above three, it proves the existence of a nonempty subset whose weight sum is never congruent to minus one at those primes, provided the total certified layer count is below the dimension. It also gives a coprimality formulation and a sharper bound for dimension thirteen. The bound is sufficient and the library does not compute a witness.
-
-The source is on the dedicated `lean-modular-cube-cover` branch. See `Examples.lean` for both interfaces and `Verification.log` for the compiler and axiom checks.
-
-Developed with AI assistance. See LICENSE for Apache-2.0 terms.
+STARDUST · 使用 AI 辅助开发 · [Apache-2.0](LICENSE)

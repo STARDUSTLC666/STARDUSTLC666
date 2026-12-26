@@ -1,27 +1,27 @@
-import ModularCubeCover
-open Finset ModularCubeCover
+import FiniteCertificates
 
-/-- Four moduli in dimension 13. The sharper bound costs 12 layers.
-    The basic averaging bound alone would cost 16. -/
-example (w : Fin 13 → ℕ) :
-    ∃ S : Finset (Fin 13), S.Nonempty ∧
-      ∀ p ∈ ({43,47,53,59} : Finset ℕ), ¬ p ∣ 1 + ∑ i ∈ S, w i := by
-  apply exists_avoiding_subset (d:=12) w
-  · simp only [mem_insert,mem_singleton]
-    intro p h
-    rcases h with rfl|rfl|rfl|rfl <;> decide
-  · decide +kernel
+open FiniteCertificates
 
-/-- A composite modulus with a repeated prime. -/
-example (w : Fin 6 → ℕ) :
-    ∃ S : Finset (Fin 6), S.Nonempty ∧ Nat.Coprime 175 (1 + ∑ i ∈ S, w i) := by
-  exact exists_coprime_subset (N:=175) (d:=5) w (by decide)
-    (by decide +kernel) (by decide +kernel)
+example (M : Matrix (Fin 12) (Fin 12) ℤ)
+    (entries : ∀ i j, M i j = 0 ∨ M i j = 1) :
+    M.det.natAbs ≤ 4050 :=
+  Nat.le_of_lt_succ (binary_det_lt M entries)
 
-#print axioms ModularCubeCover.affine_cover
-#print axioms ModularCubeCover.layers_of_scaled_weights
-#print axioms ModularCubeCover.layer_count
-#print axioms ModularCubeCover.thirteen_scale
-#print axioms ModularCubeCover.three_layers
-#print axioms ModularCubeCover.exists_avoiding_subset
-#print axioms ModularCubeCover.exists_coprime_subset
+example (M : Matrix (Fin 12) (Fin 12) ℤ)
+    (entries : ∀ i j, M i j = 0 ∨ M i j = 1) (h : M.det ≠ 0) :
+    ¬ 4096 ∣ M.det.natAbs :=
+  det_nonzero_mod (by decide) M entries h
+
+example (r : ℕ) (pos : 0 < r) (multiple : r % 6 = 0) :
+    Nat.Coprime (2^r+2) 29 :=
+  coprime_pow_add_two (m:=28) (w:=7) pos multiple (by decide +kernel)
+
+example (r : ℕ) (pos : 0 < r) (multiple : r % 6 = 0) :
+    Nat.Coprime (2^r+2) 1594325 :=
+  coprime_pow_add_two (m:=318860) (w:=79715) pos multiple (by decide +kernel)
+
+example : checkPeriod 11 10 5 = false := by decide +kernel
+
+#print axioms FiniteCertificates.binary_det_lt
+#print axioms FiniteCertificates.det_nonzero_mod
+#print axioms FiniteCertificates.coprime_pow_add_two

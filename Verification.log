@@ -2,33 +2,15 @@ Lean 4.36.0 · Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Direct checks with a fresh output directory and pinned dependencies on LEAN_PATH.
 The version and SHA-256 were recorded with each command.
 
-$ lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 -o "$out/ModularCubeCover.olean" ModularCubeCover.lean
+$ lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 -o "$out/FiniteCertificates.olean" FiniteCertificates.lean
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-4b3f25d8e1f1638c308305110b9eb9488deb693eab0a6aeee751ecf3ff485c6d  ModularCubeCover.lean
+acaca424adad0bb43495261651573e342405e022e7101b444f5fd2e64e5029ec  FiniteCertificates.lean
 exit=0
 
 $ lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 -o "$out/Examples.olean" Examples.lean
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-f5a62aba34648706dcb73b5aac5d6fa47d59ff91dcc522d89a8ca821456744ce  Examples.lean
-'ModularCubeCover.affine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.layers_of_scaled_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.thirteen_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.three_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.exists_avoiding_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.exists_coprime_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+77e96e562cee053e46a4fca05d9b490d9559a3ebb0abd4073d92ed19193f77a9  Examples.lean
+'FiniteCertificates.binary_det_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.det_nonzero_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCertificates.coprime_pow_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0
-
-Standalone package with the pinned dependency cache
-$ lake build
-Build completed successfully (4116 jobs).
-build_exit=0
-$ lake env lean Examples.lean
-'ModularCubeCover.affine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.layers_of_scaled_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.thirteen_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.three_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.exists_avoiding_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ModularCubeCover.exists_coprime_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
-examples_exit=0
